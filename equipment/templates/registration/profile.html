@@ -1,0 +1,78 @@
+
+{% load static %}  {# Loads Django static files #}
+
+<!DOCTYPE html>  <!-- Declares HTML5 document -->
+<html>  <!-- Starts HTML document -->
+
+<head>  <!-- Starts head section -->
+    <title>My Profile</title>  <!-- Sets browser tab title -->
+
+    <link rel="stylesheet" href="{% static 'equipment/style.css' %}">
+    <!-- Connects external CSS file for styling -->
+
+</head>  <!-- Ends head section -->
+
+<body>  <!-- Starts visible webpage content -->
+
+    <div class="navbar">  <!-- Creates navigation bar -->
+
+        <h2>My Profile</h2>  <!-- Displays navbar heading -->
+
+        <a href="{% url 'equipment_list' %}" class="btn btn-primary">
+            Back to Dashboard
+        </a>
+        <!-- Creates a button to return to equipment dashboard -->
+
+    </div>  <!-- Ends navigation bar -->
+
+
+    <div class="container">  <!-- Creates main page container -->
+
+        <div class="card profile-card">  <!-- Creates profile card -->
+
+            <h1>Profile Settings</h1>  <!-- Displays main heading -->
+
+            <p class="subtitle">Manage your personal information.</p>
+            <!-- Displays profile description -->
+
+
+            {% if profile.photo %}  {# Checks whether profile photo exists #}
+
+                <img src="{{ profile.photo.url }}"
+                     alt="Profile Photo"
+                     class="profile-preview">
+                <!-- Displays uploaded profile photo -->
+
+            {% else %}  {# Executes when no profile photo exists #}
+
+                <div class="profile-placeholder">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <!-- Displays first uppercase letter of username -->
+
+            {% endif %}  {# Ends photo condition #}
+
+
+            <form method="POST" enctype="multipart/form-data">
+                <!-- Creates form using POST and supports file uploads -->
+
+                {% csrf_token %}  {# Protects form against CSRF attacks #}
+
+                {{ form.as_p }}
+                <!-- Displays Django form fields inside paragraph tags -->
+
+
+                <button type="submit" class="btn btn-primary">
+                    Save Profile
+                </button>
+                <!-- Submits updated profile information -->
+
+            </form>  <!-- Ends profile form -->
+
+        </div>  <!-- Ends profile card -->
+
+    </div>  <!-- Ends main container -->
+
+</body>  <!-- Ends webpage body -->
+
+</html>  <!-- Ends HTML document -->

@@ -1,0 +1,65 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Equipment</title>
+    <link rel="stylesheet" href="{% static 'equipment/style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        Equipment Registry
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <h1>Add New Equipment</h1>
+        <p class="subtitle">Enter the equipment details below.</p>
+
+        <div class="card">
+
+            <!-- Display Django messages as JavaScript popups -->
+            {% if messages %}
+                {% for message in messages %}
+                    <script>
+                        alert("{{ message|escapejs }}");
+                    </script>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Equipment Form -->
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- Display all equipment fields and validation errors -->
+                {% for field in form %}
+                <p>
+                    {{ field.label_tag }}
+                    {{ field }}
+
+                    {% if field.name != 'equipment_code' %}
+                        {{ field.errors }}
+                    {% endif %}
+                </p>
+                {% endfor %}
+
+                <!-- Save Button -->
+                <button type="submit" class="btn btn-primary">
+                    Save Equipment
+                </button>
+
+                <!-- Back to List Button -->
+                <a href="{% url 'equipment_list' %}" class="btn btn-edit">
+                    Back to List
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>

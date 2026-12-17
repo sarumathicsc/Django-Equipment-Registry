@@ -1,0 +1,85 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Registry | Login</title>
+
+    <link rel="stylesheet" href="{% static 'equipment/login.css' %}">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="login-left">
+            <h1>Equipment Registry</h1>
+            <h2>Welcome Back!</h2>
+            <p>
+                Manage your equipment records efficiently
+                with our simple equipment management system.
+            </p>
+        </div>
+
+        <div class="login-right">
+
+            <h2>Secure Login</h2>
+            <p class="subtitle">Sign in to continue</p>
+
+            <!--to identify the login form-->
+            <form method="POST" id="loginForm">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="error-message">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <!--provides an HTML element where JavaScript can display validation messages.-->
+                <p id="formError" class="error-message"></p>
+
+                <label for="id_username">Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    id="id_username"
+                    placeholder="Enter your username"
+                    required
+                >
+
+                <label for="id_password">Password</label>
+
+                <div class="password-container">
+                    <input
+                        type="password"
+                        name="password"
+                        id="id_password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <span id="togglePassword" class="eye-icon">
+                        👁️
+                    </span>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    LOGIN
+                </button>
+                <p class="subtitle" style="margin-top: 20px;">
+                    Don't have an account?
+                <a href="{% url 'signup' %}">Sign Up</a>
+                </p>
+                <input type="hidden" name="next" value="{{ next }}">
+
+            </form>
+
+        </div>
+    </div>
+
+    <script src="{% static 'equipment/login.js' %}"></script>
+
+</body>
+</html>

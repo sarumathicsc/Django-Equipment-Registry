@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Equipment</title>
+    <link rel="stylesheet" href="{% static 'equipment/style.css' %}">
+</head>
+<body>
+
+    <div class="navbar">
+        Equipment Registry
+    </div>
+
+    <div class="container">
+        <h1>Delete Equipment</h1>
+        <p class="subtitle">Confirm before removing this record.</p>
+
+        <div class="card">
+            <p>
+                Are you sure you want to delete
+                <strong>{{ equipment.equipment_name }}</strong>?
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-delete">
+                    Yes, Delete
+                </button>
+
+                <a href="{% url 'equipment_list' %}" class="btn btn-edit">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

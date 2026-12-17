@@ -1,0 +1,141 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Equipment Registry</title>
+    <link rel="stylesheet" href="{% static 'equipment/style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+
+        <div class="navbar-left">
+            <h2>Equipment Registry</h2>
+        </div>
+
+        <div class="navbar-right">
+
+            <!-- Clickable Profile Section -->
+            <a href="{% url 'profile' %}" class="profile-link">
+
+                <div class="profile">
+
+                    <!-- Display uploaded photo if available -->
+                    {% if request.user.profile.photo %}
+                        <img src="{{ request.user.profile.photo.url }}"
+                             alt="Profile Photo"
+                             class="navbar-profile-photo">
+                    {% else %}
+                        <!-- Display first letter if no photo -->
+                        <div class="profile-icon">
+                            {{ request.user.username|first|upper }}
+                        </div>
+                    {% endif %}
+
+                    <!-- Display user's full name -->
+                    <span>
+                        {{ request.user.profile.full_name|default:request.user.username }}
+                    </span>
+
+                </div>
+
+            </a>
+
+            <!-- Sign Out -->
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-logout">
+                    Sign Out
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <h1>Equipment Management</h1>
+
+        <p class="subtitle">
+            Manage and monitor all your equipment records in one place.
+        </p>
+
+        <div class="card">
+
+            <!-- Add Equipment Button -->
+            <a href="{% url 'add_equipment' %}" class="btn btn-primary">
+                + Add New Equipment
+            </a>
+
+            <!-- Show Create User button only to Admin -->
+            {% if request.user.profile.role == 'Admin' %}
+                <a href="{% url 'create_user' %}" class="btn btn-edit">
+                    + Create User
+                </a>
+            {% endif %}
+
+            <!-- Equipment Table -->
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Equipment Name</th>
+                        <th>Equipment Type</th>
+                        <th>Equipment ID</th>
+                        <th>Equipment Code</th>
+                        <th>Capacity</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in equipment %}
+
+                    <tr>
+                        <td>{{ item.equipment_name }}</td>
+
+                        <td>{{ item.equipment_type }}</td>
+
+                        <td>{{ item.id }}</td>
+
+                        <td>{{ item.equipment_code }}</td>
+
+                        <td>{{ item.capacity }}</td>
+
+                        <td>
+                            <a href="{% url 'edit_equipment' item.pk %}"
+                               class="btn btn-edit">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'delete_equipment' item.pk %}"
+                               class="btn btn-delete">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">
+                            No equipment records found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</body>
+</html>

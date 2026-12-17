@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Practice</title>
+</head>
+<body>
+
+    <h1>AJAX with Django</h1>
+
+    <h2>Add Equipment</h2>
+
+    <form id="equipmentForm">
+        {% csrf_token %}
+        <label>Equipment Name:</label>
+        <input type="text" id="equipmentName" name="name" required >
+
+        <br><br>
+
+        <label>Equipment Type:</label>
+        <input type="text" id="equipmentType" name="type" required >
+
+        <br><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <p id="result"></p>
+
+<script>
+    
+    const form = document.getElementById("equipmentForm");
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch("{% url 'ajax_test' %}", {
+                method: "POST",
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error("Request failed!");
+            }
+
+            const data = await response.json();
+
+            console.log("Status Code:", response.status);
+
+            document.getElementById("result").textContent =
+            data.message + " Name: " + data.name +
+            ", Type: " + data.type;
+
+            console.log(data);
+
+        } catch (error) {
+            console.log("Error:", error.message);
+        }
+
+    });
+
+</script>
+</body>
+</html>
+
