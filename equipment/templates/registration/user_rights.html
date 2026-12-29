@@ -1,0 +1,139 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Make the page responsive on different screen sizes -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Rights Management</title>
+
+    <!-- Connect the existing application stylesheet -->
+    <link rel="stylesheet" href="{% static 'equipment/style.css' %}">
+</head>
+<body>
+
+    <!-- Navigation bar -->
+    <div class="navbar">
+        User Rights Management
+    </div>
+
+    <div class="container">
+
+        <!-- Page heading -->
+        <h1>User Rights Management</h1>
+        <p class="subtitle">
+            Manage application permissions for each user.
+        </p>
+
+        <!-- Display Django success and error messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <script>
+                    alert("{{ message|escapejs }}");
+                </script>
+            {% endfor %}
+        {% endif %}
+
+        <!-- User selection form -->
+        <!-- GET is used to load the selected user's existing permissions -->
+        <form method="GET">
+            <p>
+                <label for="user_id">Select User</label>
+
+                <select name="user_id" id="user_id"
+                        onchange="this.form.submit()" required>
+
+                    <option value="">-- Select User --</option>
+
+                    <!-- Display all available users -->
+                    {% for user in users %}
+                        <option value="{{ user.id }}"
+                            {% if selected_user and selected_user.id == user.id %}
+                                selected
+                            {% endif %}>
+                            {{ user.username }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </p>
+        </form>
+
+        <!-- Show permissions only after selecting a user -->
+        {% if selected_user %}
+
+            <h3>Permissions for {{ selected_user.username }}</h3>
+
+            <!-- POST form saves the selected user's permissions -->
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- Preserve the selected user ID during submission -->
+                <input type="hidden" name="user_id"
+                       value="{{ selected_user.id }}">
+
+                <!-- Permission table -->
+                <table class="equipment-table">
+
+                    <thead>
+                        <tr>
+                            <th>Application Menu</th>
+                            <th>View</th>
+                            <th>Add</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <!-- Equipment Management permissions -->
+                        <tr>
+                            <td>Equipment Management</td>
+
+                            <td>{{ equipment_form.can_view }}</td>
+                            <td>{{ equipment_form.can_add }}</td>
+                            <td>{{ equipment_form.can_edit }}</td>
+                            <td>{{ equipment_form.can_delete }}</td>
+                        </tr>
+
+                        <!-- User Management permissions -->
+                        <tr>
+                            <td>User Management</td>
+
+                            <td>{{ user_form.can_view }}</td>
+                            <td>{{ user_form.can_add }}</td>
+                            <td>{{ user_form.can_edit }}</td>
+                            <td>{{ user_form.can_delete }}</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+                <!-- Save button -->
+                <button type="submit" class="btn btn-edit">
+                    Save Changes
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <!-- Message shown before selecting a user -->
+            <p>Please select a user to manage their permissions.</p>
+
+        {% endif %}
+
+        <!-- Return to equipment list -->
+        <br>
+        <a href="{% url 'equipment_list' %}" class="btn">
+            Back to Equipment List
+        </a>
+
+    </div>
+
+</body>
+</html>

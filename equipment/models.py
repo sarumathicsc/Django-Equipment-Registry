@@ -11,7 +11,39 @@ class Equipment(models.Model):
     def __str__(self):
         return self.equipment_name
 
+class MenuPermission(models.Model):
 
+    MENU_CHOICES = [
+        ('equipment_management', 'Equipment Management'),
+        ('user_management', 'User Management'),
+    ]
+    #Identifies the user receiving permissions.
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='menu_permissions'
+    )
+    #Identifies the application section.
+    menu = models.CharField(
+        max_length=50,
+        choices=MENU_CHOICES
+    )
+    #Allows viewing records.
+    can_view = models.BooleanField(default=False)
+    #- Allows adding records.
+    can_add = models.BooleanField(default=False)
+    #Allows editing records.
+    can_edit = models.BooleanField(default=False)
+    #Allows deleting records.
+    can_delete = models.BooleanField(default=False)
+
+    class Meta:
+        #Prevents duplicate permission records for the same user and menu.
+        unique_together = ('user', 'menu')
+
+    def __str__(self):
+        return f"{self.user.username} - {self.menu}"
+    
 class Profile(models.Model):
 
     # Available user roles

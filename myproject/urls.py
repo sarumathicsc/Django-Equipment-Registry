@@ -1,12 +1,14 @@
 from django.contrib import admin
 from django.urls import path
-
+from equipment import views
 from student import views as student_views
 from equipment import views as equipment_views
 from django.contrib.auth import views as auth_views
 
 from django.conf import settings
 from django.conf.urls.static import static
+
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -38,7 +40,10 @@ urlpatterns = [
         equipment_views.ajax_test,
         name='ajax_test'
     ),
-    
+    #It connects the main project URL configuration to the URL configuration inside api_practice.
+    path('api/', include('api_practice.urls')),
+    #When an Admin opens:http://127.0.0.1:8000/users/rights/   ,Django will call the user_rights view.
+    path('users/rights/',views.user_rights, name='user_rights'),
 ]
 
 if settings.DEBUG:

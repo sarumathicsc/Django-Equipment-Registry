@@ -74,7 +74,29 @@
                     {{ form.role }}
                     {{ form.role.errors }}
                 </p>
+                <!-- Equipment Management Permissions -->
+                <div class="permission-section">
 
+                    <h3>Equipment Management</h3>
+
+                    <p>{{ form.equipment_view }} View</p>
+                    <p>{{ form.equipment_add }} Add</p>
+                    <p>{{ form.equipment_edit }} Edit</p>
+                    <p>{{ form.equipment_delete }} Delete</p>
+
+                </div>
+
+                <!-- User Management Permissions -->
+                <div class="permission-section">
+
+                    <h3>User Management</h3>
+
+                    <p>{{ form.user_view }} View</p>
+                    <p>{{ form.user_add }} Add</p>
+                    <p>{{ form.user_edit }} Edit</p>
+                    <p>{{ form.user_delete }} Delete</p>
+
+                </div>
                 <button type="submit" class="btn btn-primary">
                     Create User
                 </button>

@@ -66,18 +66,29 @@
 
         <div class="card">
 
-            <!-- Add Equipment Button -->
-            <a href="{% url 'add_equipment' %}" class="btn btn-primary">
-                + Add New Equipment
-            </a>
+            <!-- Display Add button only when the user has Add permission -->
+            {% if can_add %}
+                <a href="{% url 'add_equipment' %}" class="btn btn-primary">
+                    + Add New Equipment
+                </a>
+            {% endif %}
+
 
             <!-- Show Create User button only to Admin -->
+            <!-- Show Create User button only to Admin users -->
             {% if request.user.profile.role == 'Admin' %}
                 <a href="{% url 'create_user' %}" class="btn btn-edit">
                     + Create User
                 </a>
+            {% endif %} 
+            
+            <!-- Show User Rights button only to Admin users -->
+            {% if request.user.profile.role == 'Admin' %}
+                <a href="{% url 'user_rights' %}" class="btn btn-edit">
+                    Manage User Rights
+                </a>
             {% endif %}
-
+            
             <!-- Equipment Table -->
             <table>
 
@@ -88,7 +99,10 @@
                         <th>Equipment ID</th>
                         <th>Equipment Code</th>
                         <th>Capacity</th>
-                        <th>Actions</th>
+                        <!-- Show Actions column only if Edit or Delete is allowed -->
+                        {% if can_edit or can_delete %}
+                            <th>Actions</th>
+                        {% endif %}
                     </tr>
                 </thead>
 
@@ -107,23 +121,34 @@
 
                         <td>{{ item.capacity }}</td>
 
-                        <td>
-                            <a href="{% url 'edit_equipment' item.pk %}"
-                               class="btn btn-edit">
-                                Edit
-                            </a>
+                        <!-- Display action buttons according to user permissions -->
+                        {% if can_edit or can_delete %}
+                            <td>
 
-                            <a href="{% url 'delete_equipment' item.pk %}"
-                               class="btn btn-delete">
-                                Delete
-                            </a>
-                        </td>
+                                <!-- Show Edit button only when Edit is allowed -->
+                                {% if can_edit %}
+                                    <a href="{% url 'edit_equipment' item.pk %}"
+                                    class="btn btn-edit">
+                                        Edit
+                                    </a>
+                                {% endif %}
+
+                                <!-- Show Delete button only when Delete is allowed -->
+                                {% if can_delete %}
+                                    <a href="{% url 'delete_equipment' item.pk %}"
+                                    class="btn btn-delete">
+                                        Delete
+                                    </a>
+                                {% endif %}
+
+                            </td>
+                        {% endif %}
                     </tr>
 
                     {% empty %}
 
                     <tr>
-                        <td colspan="6">
+                        <td colspan="{% if can_edit or can_delete %}6{% else %}5{% endif %}">
                             No equipment records found.
                         </td>
                     </tr>
