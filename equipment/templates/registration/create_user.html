@@ -5,7 +5,7 @@
 <head>
     <title>Create New User</title>
 
-    <link rel="stylesheet" href="{% static 'equipment/style.css' %}">
+    <link rel="stylesheet" href="{% static 'equipment/style.css' %}?v=2">
 </head>
 
 <body>
@@ -45,9 +45,16 @@
                     {{ form.username.errors }}
                 </p>
 
+                <!-- Email field with live validation -->
                 <p>
                     <label for="id_email">Email</label>
+
                     {{ form.email }}
+
+                    <!-- Display email validation error here -->
+                    <span id="email-error" class="field-error"></span>
+
+                    <!-- Display Django backend validation errors -->
                     {{ form.email.errors }}
                 </p>
 
@@ -62,10 +69,16 @@
 
                 <p>
                     <label for="id_password2">Confirm Password</label>
+
                     <span class="password-field">
                         {{ form.password2 }}
                         <button type="button" onclick="togglePassword('id_password2', this)">Show</button>
                     </span>
+
+                    <!-- Live password mismatch error -->
+                    <span id="password-error" class="field-error"></span>
+
+                    <!-- Django backend validation errors -->
                     {{ form.password2.errors }}
                 </p>
 
@@ -111,6 +124,42 @@
     </div>
 
     <script>
+        // Get password fields and error message element
+        const password1 = document.getElementById('id_password1');
+        const password2 = document.getElementById('id_password2');
+        const passwordError = document.getElementById('password-error');
+        // Live password mismatch validation
+        function checkPasswordMatch() {
+
+            const firstPassword = password1.value;
+            const confirmPassword = password2.value;
+
+            // Clear error when confirmation is empty
+            if (confirmPassword === '') {
+                passwordError.textContent = '';
+                password2.classList.remove('input-error');
+                return;
+            }
+
+            // Display red error when passwords do not match
+            if (firstPassword !== confirmPassword) {
+
+                passwordError.textContent = 'Passwords do not match.';
+
+                // Add red border to Confirm Password field
+                password2.classList.add('input-error');
+
+            } else {
+
+                // Remove error when passwords match
+                passwordError.textContent = '';
+                password2.classList.remove('input-error');
+            }
+        }
+        // Check password whenever either field changes
+        password1.addEventListener('input', checkPasswordMatch);
+        password2.addEventListener('input', checkPasswordMatch);
+
         // Show or hide the password.
         function togglePassword(fieldId, button) {
 
@@ -124,6 +173,87 @@
                 button.textContent = "Show";
             }
         }
+
+        // Live email validation without page reload
+        const emailInput = document.getElementById('id_email');
+        const emailError = document.getElementById('email-error');
+
+        let emailTimer;
+
+        // Check email while the user is typing
+        emailInput.addEventListener('input', function () {
+            emailInput.classList.remove('input-error');
+            const email = emailInput.value.trim();
+            
+            // Clear the previous timer
+            clearTimeout(emailTimer);
+
+            // Clear the previous error message
+            emailError.textContent = '';
+
+            // Do not check an empty email
+            if (email === '') {
+                return;
+            }
+
+            // Check basic email format
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(email)) {
+                emailError.textContent = 'Please enter a valid email address.';
+                emailInput.classList.add('input-error');
+                return;
+            }
+            // Detect common email domain spelling mistakes
+            const domain = email.split('@')[1].toLowerCase();
+
+            const commonDomains = {
+                'gmil.com': 'gmail.com',
+                'gmai.com': 'gmail.com',
+                'gmal.com': 'gmail.com',
+                'gmaill.com': 'gmail.com',
+                'mail.com': 'gmail.com',
+                'gail.com': 'gmail.com',
+                'gmail.cm': 'gmail.com',
+                'gmail.om': 'gmail.com',
+                'gmail.co': 'gmail.com',
+                'outlok.com': 'outlook.com',
+                'outloo.com': 'outlook.com',
+                'yaho.com': 'yahoo.com',
+                'yahooo.com': 'yahoo.com'
+            };
+
+            if (commonDomains[domain]) {
+                emailError.textContent =
+                    'Did you mean ' +
+                    email.split('@')[0] +
+                    '@' + commonDomains[domain] + '?';
+                return;
+            }
+            // Wait briefly before checking the database
+            emailTimer = setTimeout(function () {
+
+                fetch("{% url 'check_email' %}?email=" + encodeURIComponent(email))
+                    .then(response => response.json())
+                    .then(data => {
+
+                        // Display error if email already exists
+                        if (data.exists) {
+                            emailError.textContent =
+                                'This email address is already registered.';
+                        } else {
+                            emailError.textContent = '';
+                        }
+
+                    })
+                    .catch(error => {
+                        console.error('Email validation error:', error);
+                    });
+
+            }, 500);
+
+        });
+
     </script>
 
 </body>

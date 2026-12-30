@@ -17,6 +17,8 @@ from django.http import HttpResponse
 from django.contrib.auth.models import User
 from .models import MenuPermission
 from .forms import MenuPermissionForm
+from django.http import JsonResponse
+from django.contrib.auth.models import User
 
 # Only users with Add permission can add equipment
 @menu_permission_required('equipment_management', 'add')
@@ -37,15 +39,6 @@ def add_equipment(request):
 
             # Redirect to the equipment list after successful saving.
             return redirect('equipment_list')
-
-        # Check whether the Equipment Code has a validation error.
-        if 'equipment_code' in form.errors:
-
-            # Display a popup message for duplicate Equipment Code.
-            messages.error(
-                request,
-                'This Equipment Code already exists. Please enter a different code.'
-            )
 
     else:
 
@@ -208,6 +201,29 @@ def ajax_test(request):
         request,
         'equipment/ajax_practice/ajax_test.html'
     )
+
+# Check whether an email address is already registered
+def check_email(request):
+
+    if request.method == 'GET':
+
+        email = request.GET.get('email', '').strip()
+
+        # Check the database only when an email is entered
+        if email:
+            exists = User.objects.filter(
+                email__iexact=email
+            ).exists()
+        else:
+            exists = False
+
+        return JsonResponse({
+            'exists': exists
+        })
+
+    return JsonResponse({
+        'error': 'Invalid request method'
+    }, status=405)
 
 # Only Admin users are allowed to create new users.
 # Managers and Viewers cannot create users, even if they have User Management Add permission.

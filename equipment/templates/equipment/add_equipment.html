@@ -4,7 +4,7 @@
 <html>
 <head>
     <title>Add Equipment</title>
-    <link rel="stylesheet" href="{% static 'equipment/style.css' %}">
+    <link rel="stylesheet" href="{% static 'equipment/style.css' %}?v=3">
 </head>
 <body>
 
@@ -40,8 +40,11 @@
                     {{ field.label_tag }}
                     {{ field }}
 
-                    {% if field.name != 'equipment_code' %}
-                        {{ field.errors }}
+                    <!-- Display validation error below the respective field -->
+                    {% if field.errors %}
+                        <span class="field-error">
+                            {{ field.errors }}
+                        </span>
                     {% endif %}
                 </p>
                 {% endfor %}

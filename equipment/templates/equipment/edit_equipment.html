@@ -3,7 +3,7 @@
 <html>
 <head>
     <title>Edit Equipment</title>
-    <link rel="stylesheet" href="{% static 'equipment/style.css' %}">
+    <link rel="stylesheet" href="{% static 'equipment/style.css' %}?v=3">
 </head>
 <body>
 
@@ -19,7 +19,20 @@
             <form method="POST">
                 {% csrf_token %}
 
-                {{ form.as_p }}
+                <!-- Display each field and its validation error -->
+                {% for field in form %}
+                    <p>
+                        {{ field.label_tag }}
+                        {{ field }}
+
+                        {% if field.errors %}
+                            {{ field.errors }}
+                        {% endif %}
+                    </p>
+                {% endfor %}
+
+                <!-- Display form-level errors, if any -->
+                {{ form.non_field_errors }}
 
                 <button type="submit" class="btn btn-primary">
                     Update Equipment

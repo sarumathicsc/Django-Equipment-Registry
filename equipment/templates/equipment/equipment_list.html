@@ -14,7 +14,12 @@
         <div class="navbar-left">
             <h2>Equipment Registry</h2>
         </div>
-
+        <!-- Display success and error messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <p class="field-error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
         <div class="navbar-right">
 
             <!-- Clickable Profile Section -->

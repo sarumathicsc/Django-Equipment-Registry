@@ -378,3 +378,77 @@ label {
     padding-left: 20px;
     margin-top: 5px;
 }
+
+/* Live validation error messages */
+.user-create-card .field-error {
+    display: block;
+    color: #dc2626 !important;
+    font-size: 14px;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+/* Red border for invalid fields */
+.user-create-card input.input-error,
+.user-create-card input.input-error:focus {
+    border: 1px solid #dc2626 !important;
+    box-shadow: 0 0 4px rgba(220, 38, 38, 0.25) !important;
+    outline: none !important;
+}
+
+/* Validation errors for Add and Edit Equipment */
+.errorlist {
+    color: #dc2626 !important;
+    font-size: 14px;
+    margin: 4px 0 12px;
+    padding-left: 18px;
+    list-style-type: none;
+}
+
+/* Keep validation messages below their respective fields */
+.errorlist li {
+    color: #dc2626 !important;
+    margin-top: 4px;
+}
+
+/* Highlight invalid Add and Edit fields */
+input:has(+ .errorlist),
+select:has(+ .errorlist) {
+    border-color: #dc2626 !important;
+}
+
+/* Red validation messages for Add and Edit pages */
+.errorlist {
+    color: #dc2626 !important;
+    font-size: 14px;
+    margin: 4px 0 12px;
+    padding-left: 18px;
+    list-style-type: none;
+}
+
+.errorlist li {
+    color: #dc2626 !important;
+    margin-top: 4px;
+}
+
+/* Red border for invalid fields */
+input:has(+ .errorlist),
+select:has(+ .errorlist) {
+    border-color: #dc2626 !important;
+}
+
+/* Display Django form validation errors in red */
+.card .errorlist,
+.card .errorlist li {
+    color: #dc2626 !important;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Red notification messages on Equipment List page */
+.field-error {
+    color: #dc2626 !important;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 8px 0;
+}

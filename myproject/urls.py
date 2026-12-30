@@ -35,11 +35,9 @@ urlpatterns = [
     
     # Admin-only User Creation page
     path('users/create/',equipment_views.create_user,name='create_user'),
-    path(
-        'ajax-test/',
-        equipment_views.ajax_test,
-        name='ajax_test'
-    ),
+    path('ajax-test/',equipment_views.ajax_test,name='ajax_test'),
+    # AJAX email validation for Create User form
+    path('check-email/',equipment_views.check_email,name='check_email'),
     #It connects the main project URL configuration to the URL configuration inside api_practice.
     path('api/', include('api_practice.urls')),
     #When an Admin opens:http://127.0.0.1:8000/users/rights/   ,Django will call the user_rights view.
